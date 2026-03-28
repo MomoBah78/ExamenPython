@@ -1,0 +1,96 @@
+🎯 Objectif du projet
+Développer une application web avec Flask qui répond à un problème concret.
+
+Intégrer un aspect réseau : communication entre services via Docker, base de données conteneurisée, etc.
+
+Montrer la capacité à combiner développement, réseaux et conteneurisation.
+
+🏗️ Architecture du système
+Application Flask (conteneur web)
+
+Interface simple : formulaire pour envoyer des messages et affichage des messages existants.
+
+Utilisation de Flask-SQLAlchemy pour gérer la base de données.
+
+Base de données MySQL (conteneur db)
+
+Stocke les messages (utilisateur + contenu).
+
+Configurée avec un mot de passe root et une base chatdb.
+
+Réseau Docker
+
+Les deux services (web et db) communiquent via un réseau Docker interne.
+
+depends_on et healthcheck assurent que Flask démarre seulement quand MySQL est prêt.
+
+Dockerfile & docker-compose.yml
+
+Dockerfile : définit l’image Flask (Python 3.10, installation des dépendances, lancement de l’app).
+
+docker-compose.yml : orchestre les services web et db.
+
+📡 Aspect réseau du projet
+Communication entre conteneurs Docker via un réseau virtuel.
+
+Le service Flask (web) se connecte au service MySQL (db) grâce au nom de service db (DNS interne de Docker).
+
+Exemple concret d’échange de données entre conteneurs.
+
+⚙️ Technologies utilisées
+Flask : framework web léger pour Python.
+
+Flask-SQLAlchemy : ORM pour gérer les tables et requêtes SQL.
+
+PyMySQL : driver pour connecter Flask à MySQL.
+
+Docker : conteneurisation de l’application et de la base.
+
+Docker Compose : orchestration multi-conteneurs.
+
+MySQL : base relationnelle pour stocker les messages.
+
+💻 Fonctionnement de l’application
+L’utilisateur saisit son nom et son message dans un formulaire.
+
+Flask enregistre le message dans la base MySQL.
+
+Les messages sont récupérés et affichés sur la page principale.
+
+Le système gère les cas où MySQL n’est pas encore prêt (boucle avec OperationalError + time.sleep).
+
+📊 Démonstration à préparer
+Lancer les conteneurs avec docker-compose up.
+
+Montrer que :
+
+Les deux services démarrent (web et db).
+
+La communication réseau fonctionne (Flask peut écrire/lire dans MySQL).
+
+Les messages sont persistants dans la base.
+
+Bonus possible : montrer l’image publiée sur Docker Hub.
+
+📝 Points clés à expliquer à l’oral
+Problème résolu : créer un mini chat distribué pour échanger des messages.
+
+Architecture : deux conteneurs reliés par un réseau Docker.
+
+Aspect réseau : communication inter-conteneurs.
+
+Technologies : Flask, SQLAlchemy, MySQL, Docker, Docker Compose.
+
+Fonctionnement : cycle complet d’un message (saisie → stockage → affichage).
+
+Robustesse : gestion du démarrage différé de MySQL.
+
+Livrables : code sur GitHub, Dockerfile, docker-compose.yml, image Docker.
+
+👉 Mon conseil : structure ta présentation en 3 parties :
+
+Concept et problème résolu (chat distribué).
+
+Architecture et technologies (Flask + MySQL + Docker).
+
+Démonstration pratique (conteneurs en marche, messages échangés).
